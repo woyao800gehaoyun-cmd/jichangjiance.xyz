@@ -88,7 +88,7 @@ for (const s of stats.sort((a, b) => a.route.localeCompare(b.route))) {
   console.log(`${String(s.chars).padStart(6, ' ')} chars | ${s.route}`);
 }
 
-const requiredFiles = ['robots.txt', 'sitemap-index.xml', 'sitemap-pages.xml', 'BingSiteAuth.xml', '7f4a9c2e8b1d4065a3e9f0c2d8b41a7e.txt'];
+const requiredFiles = ['robots.txt', 'sitemap-index.xml', 'sitemap-pages.xml', '7f4a9c2e8b1d4065a3e9f0c2d8b41a7e.txt'];
 for (const rf of requiredFiles) {
   if (!fs.existsSync(path.join(DIST_DIR, rf))) {
     errors.push(`Missing required Bing SEO file in dist/: ${rf}`);

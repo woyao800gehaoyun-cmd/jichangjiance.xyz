@@ -11,8 +11,8 @@ export const SITE = {
   email: 'contact@jichangjiance.xyz',
   updatedDate: '2026-12-21',
   updatedLabel: '2026年12月21日',
-  // Bing Webmaster Tools & IndexNow configuration
-  bingVerifyCode: 'REPLACE_WITH_YOUR_BING_VERIFICATION_CODE',
+  // Bing Webmaster Tools verified via DNS CNAME; IndexNow key configured below
+  bingVerifyCode: '',
   indexNowKey: '7f4a9c2e8b1d4065a3e9f0c2d8b41a7e',
   ogImage: '/og-cover.svg',
 };

@@ -80,7 +80,7 @@ const currentPath = Astro.url.pathname;
     <meta name="description" content={description} />
     <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow'} />
     <meta name="bingbot" content={noindex ? 'noindex, follow' : 'index, follow'} />
-    <meta name="msvalidate.01" content={SITE.bingVerifyCode} />
+    {SITE.bingVerifyCode && <meta name="msvalidate.01" content={SITE.bingVerifyCode} />}
     <meta name="last-modified" content={lastmod} />
     <link rel="canonical" href={canonicalUrl} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
