@@ -1,0 +1,44 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../data/site';
+---
+
+<BaseLayout
+  title="关于机场检测（jichangjiance.xyz）：我们的评测立场与初衷"
+  description="了解机场检测（jichangjiance.xyz）的创办初衷、真实消费者评测原则、价格核对机制与长期更新计划。"
+  canonicalPath="/about/"
+  breadcrumbs={[
+    { name: '首页', href: '/' },
+    { name: '关于我们', href: '/about/' },
+  ]}
+>
+  <section class="section">
+    <div class="container">
+      <article class="article-main" style="max-width:860px;margin:0 auto;">
+        <ol class="breadcrumb">
+          <li><a href="/">首页</a></li>
+          <li>关于我们</li>
+        </ol>
+        <h1>关于机场检测（{SITE.domain}）</h1>
+        <div class="prose">
+          <p>
+            市面上的“机场推荐”网站多如牛毛，但真正花自己钱买套餐、在晚上九点高峰期一边开远程会议一边写代码、或者遇到订阅导入失败时去戳工单等客服回复的人，其实并不多。很多榜单只是把推广佣金最高、或者价格最低的几家随手贴个表就草草了事。
+          </p>
+          <p>
+            创办<strong>机场检测（jichangjiance.xyz）</strong>的原因很简单：我们希望站在普通付费消费者的立场上，把买机场最核心的几件事讲透——<strong>晚高峰稳不稳、线路架构靠不靠谱、真实速度跟不跟得上、出了问题客服处理快不快</strong>，最后再结合套餐价格和流量算一笔明白账。
+          </p>
+          <h2>我们坚持的四条底线</h2>
+          <ul>
+            <li><strong>价格与套餐如实标注打折前原价：</strong>所有套餐价格均注明打折前标准价与可用优惠码，不拿折后最低价冒充常规月付价来制造低价错觉。</li>
+            <li><strong>排名逻辑透明公开：</strong>为什么<a href="/jichang/guangnian/">光年梯</a>排第一、<a href="/jichang/jilian-cloud/">极连云</a>排第二、<a href="/jichang/kuaili/">快狸</a>第三、<a href="/jichang/sujie/">速界</a>第四、<a href="/jichang/edgenova/">边缘节点</a>第五，我们在<a href="/methodology/">测评方法论</a>与每篇独立测评中都把优缺点摊开讲清楚。</li>
+            <li><strong>不承诺不切实际的“永久不跑路”或“满速拉满”：</strong>任何网络服务都受本地宽带、运营商互联和跨境波动影响，我们只基于持续观察给出理性选购建议。</li>
+            <li><strong>持续核对更新：</strong>定期复核各家官网套餐价格、活动档位与优惠码有效性，页面底部和元数据均标注真实核对日期（不做虚假每日自动改日期）。</li>
+          </ul>
+          <p>
+            如果你发现本站某条价格、优惠码或教程步骤已经过时，欢迎通过<a href="/contact/">联系与勘误页</a>告诉我们，我们核实后会第一时间修订。
+          </p>
+        </div>
+      </article>
+    </div>
+  </section>
+</BaseLayout>

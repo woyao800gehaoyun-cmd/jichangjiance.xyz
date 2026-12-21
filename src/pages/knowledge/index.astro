@@ -1,0 +1,55 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SITE } from '../../data/site';
+
+const items = (await getCollection('knowledge')).sort((a, b) => a.data.order - b.data.order);
+
+const itemListSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: '2026机场原理与避坑知识库',
+  itemListElement: items.map((k, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    name: k.data.h1,
+    url: `${SITE.url}/knowledge/${k.id}/`,
+  })),
+};
+---
+
+<BaseLayout
+  title="机场知识科普2026：专线线路、协议对比、测速真相、流量倍率与防跑路清单｜机场检测"
+  description="系统拆解机场底层知识：直连/BGP中转/IEPL专线区别、Hysteria2/Reality/Trojan协议对比、晚高峰测速真相、流量倍率、订阅安全与防跑路识别。"
+  canonicalPath="/knowledge/"
+  breadcrumbs={[
+    { name: '首页', href: '/' },
+    { name: '机场知识', href: '/knowledge/' },
+  ]}
+  schemas={[itemListSchema]}
+>
+  <section class="section">
+    <div class="container">
+      <ol class="breadcrumb">
+        <li><a href="/">首页</a></li>
+        <li>机场知识</li>
+      </ol>
+      <h1 style="margin:0 0 12px;font-size:2rem;">2026 机场底层原理与避坑知识库</h1>
+      <p class="section-sub">
+        不想被商家“全节点 IPLC”“原生解锁”“不限速”这些宣传词忽悠？把这五篇系统科普读完，你就能自己判断一家机场值不值得长期续费。
+      </p>
+
+      <div class="grid-2">
+        {items.map((k) => (
+          <a href={`/knowledge/${k.id}/`} class="card" style="display:block;color:inherit;text-decoration:none;">
+            <span style="display:inline-block;font-size:0.8rem;font-weight:700;color:#059669;background:var(--accent-soft);padding:3px 9px;border-radius:6px;margin-bottom:8px;">
+              {k.data.category}
+            </span>
+            <h2 style="margin:0 0 8px;font-size:1.18rem;">{k.data.h1}</h2>
+            <p style="margin:0;font-size:0.92rem;color:var(--text-muted);">{k.data.summary}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,16 @@
+{
+  "name": "jichangjiance-xyz",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build && node scripts/postbuild-seo.mjs",
+    "preview": "astro preview",
+    "audit": "node scripts/seo-audit.mjs",
+    "indexnow": "node scripts/indexnow-submit.mjs"
+  },
+  "dependencies": {
+    "astro": "^5.7.10"
+  }
+}

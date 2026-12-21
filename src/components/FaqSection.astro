@@ -1,0 +1,27 @@
+---
+interface FaqItem {
+  q: string;
+  a: string;
+}
+
+interface Props {
+  title?: string;
+  items: FaqItem[];
+}
+
+const { title = '常见问题解答（FAQ）', items } = Astro.props;
+---
+
+{items.length > 0 && (
+  <section style="margin-top:36px;">
+    <h2 id="faq">{title}</h2>
+    <div class="faq-list">
+      {items.map((item) => (
+        <details>
+          <summary>{item.q}</summary>
+          <p>{item.a}</p>
+        </details>
+      ))}
+    </div>
+  </section>
+)}

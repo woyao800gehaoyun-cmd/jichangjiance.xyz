@@ -1,0 +1,39 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../data/site';
+---
+
+<BaseLayout
+  title="联系我们与勘误反馈｜机场检测"
+  description="联系机场检测（jichangjiance.xyz）提交价格变动勘误、优惠码失效提醒或教程改进建议。"
+  canonicalPath="/contact/"
+  breadcrumbs={[
+    { name: '首页', href: '/' },
+    { name: '联系我们', href: '/contact/' },
+  ]}
+>
+  <section class="section">
+    <div class="container">
+      <article class="article-main" style="max-width:860px;margin:0 auto;">
+        <ol class="breadcrumb">
+          <li><a href="/">首页</a></li>
+          <li>联系我们</li>
+        </ol>
+        <h1>联系我们与内容勘误</h1>
+        <div class="prose">
+          <p>
+            如果你在使用本站教程或核对套餐价格时，发现以下情况，欢迎发邮件联系我们：
+          </p>
+          <ul>
+            <li>某家机场套餐价格、流量规格或优惠码规则发生变动；</li>
+            <li>某客户端版本升级后界面菜单名称有变化，需要补充截图或步骤说明；</li>
+            <li>对某家机场有长期真实使用体验（尤其是晚高峰或客服工单处理经历）愿意分享给其他读者。</li>
+          </ul>
+          <p>
+            联系邮箱：<code>{SITE.email}</code>（我们通常会在 24-48 小时内查看并核实修订）。
+          </p>
+        </div>
+      </article>
+    </div>
+  </section>
+</BaseLayout>

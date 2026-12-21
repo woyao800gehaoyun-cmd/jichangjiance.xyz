@@ -1,0 +1,35 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="隐私政策｜机场检测"
+  description="机场检测（jichangjiance.xyz）隐私政策说明：本静态站点不收集个人敏感身份信息，也不存储用户订阅链接或支付信息。"
+  canonicalPath="/privacy/"
+  breadcrumbs={[
+    { name: '首页', href: '/' },
+    { name: '隐私政策', href: '/privacy/' },
+  ]}
+>
+  <section class="section">
+    <div class="container">
+      <article class="article-main" style="max-width:860px;margin:0 auto;">
+        <ol class="breadcrumb">
+          <li><a href="/">首页</a></li>
+          <li>隐私政策</li>
+        </ol>
+        <h1>隐私政策</h1>
+        <div class="prose">
+          <p>
+            机场检测（jichangjiance.xyz）是一个纯静态内容资讯与评测博客。我们尊重访问者的隐私，原则上不主动收集可识别个人身份的敏感信息。
+          </p>
+          <ul>
+            <li><strong>无账号注册系统：</strong>浏览本站全部测评、排行榜与使用教程无需注册、无需登录、无需提交手机号或邮箱。</li>
+            <li><strong>不经手支付与订阅数据：</strong>当你点击跳转链接前往第三方服务商网站时，所有注册、支付与订阅管理均发生在第三方网站，受对应服务商的隐私政策约束。</li>
+            <li><strong>基础访问日志：</strong>托管服务器或 CDN 可能自动记录常规访问日志（如浏览器类型、访问路径与时间戳），仅用于排查故障、防止恶意攻击和改善页面加载性能。</li>
+          </ul>
+        </div>
+      </article>
+    </div>
+  </section>
+</BaseLayout>

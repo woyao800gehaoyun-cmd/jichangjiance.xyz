@@ -1,0 +1,55 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SITE } from '../../data/site';
+
+const guides = (await getCollection('guides')).sort((a, b) => a.data.order - b.data.order);
+
+const itemListSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: '2026机场客户端使用教程合集',
+  itemListElement: guides.map((g, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    name: g.data.h1,
+    url: `${SITE.url}/guide/${g.id}/`,
+  })),
+};
+---
+
+<BaseLayout
+  title="机场使用教程2026：Clash Verge Rev、小火箭Shadowrocket、安卓、Mac与软路由配置全指南｜机场检测"
+  description="2026年最新科学上网客户端新手教程汇总：涵盖 Windows Clash Verge Rev/v2rayN/Sing-box、iOS Shadowrocket 小火箭/Loon/QX、Mac、安卓、OpenWrt 软路由及 ChatGPT/Netflix 排障指南。"
+  canonicalPath="/guide/"
+  breadcrumbs={[
+    { name: '首页', href: '/' },
+    { name: '使用教程', href: '/guide/' },
+  ]}
+  schemas={[itemListSchema]}
+>
+  <section class="section">
+    <div class="container">
+      <ol class="breadcrumb">
+        <li><a href="/">首页</a></li>
+        <li>使用教程</li>
+      </ol>
+      <h1 style="margin:0 0 12px;font-size:2rem;">2026 全平台机场客户端使用教程</h1>
+      <p class="section-sub">
+        买好机场订阅之后，按设备挑对应的一篇深度长文照着操作就行。每篇教程覆盖该平台全部主流客户端、订阅导入、分流设置和高频报错排查。
+      </p>
+
+      <div class="grid-2">
+        {guides.map((g) => (
+          <a href={`/guide/${g.id}/`} class="card" style="display:block;color:inherit;text-decoration:none;">
+            <span style="display:inline-block;font-size:0.8rem;font-weight:700;color:var(--primary);background:var(--primary-soft);padding:3px 9px;border-radius:6px;margin-bottom:8px;">
+              {g.data.platform}
+            </span>
+            <h2 style="margin:0 0 8px;font-size:1.18rem;">{g.data.h1}</h2>
+            <p style="margin:0;font-size:0.92rem;color:var(--text-muted);">{g.data.summary}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

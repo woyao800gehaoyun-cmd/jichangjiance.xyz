@@ -1,0 +1,188 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import AirportCard from '../components/AirportCard.astro';
+import { AIRPORTS } from '../data/airports';
+import { SITE, FEATURE_ZONES } from '../data/site';
+import { getCollection } from 'astro:content';
+
+const guides = (await getCollection('guides')).sort((a, b) => a.data.order - b.data.order);
+const knowledgeList = (await getCollection('knowledge')).sort((a, b) => a.data.order - b.data.order);
+
+const itemListSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: '2026年机场推荐前五强排行榜',
+  itemListElement: AIRPORTS.map((a) => ({
+    '@type': 'ListItem',
+    position: a.rank,
+    name: a.name,
+    url: `${SITE.url}/jichang/${a.slug}/`,
+  })),
+};
+---
+
+<BaseLayout
+  title="机场推荐2026：光年梯、极连云等5大实测稳定机场排行榜与价格对比｜机场检测"
+  description="2026年实测机场推荐与排行榜：光年梯第1（主推89元年付小包与89元200G不限时，优惠码GNT80）、极连云第2（首推96元年付每月60G，优惠码JLY888）、快狸第3、速界第4、边缘节点第5。内置AI专区、共享ID防锁机指南、跑路预警台与FAQ问答中心。"
+  canonicalPath="/"
+  lastmod={SITE.updatedDate}
+  schemas={[itemListSchema]}
+>
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <p class="eyebrow">2026年12月实测核对 · 聚焦 5 家深度跟踪，拒绝泛滥水榜</p>
+        <h1>机场推荐 2026：实测好用的 5 大稳定机场排行榜与实用工具专区</h1>
+        <p class="hero-lead">
+          挑机场最怕的从来不是多花三五块钱，而是晚上九点正要查资料、用 ChatGPT 或看 4K 视频时节点全红、发工单半天没人理。我们按<strong>稳定性、线路质量、晚高峰速度、客服处理速度</strong>四个硬指标，把光年梯、极连云、快狸、速界、边缘节点彻底排了一遍，并配齐 AI 专区、美区 ID 安全指南、跑路预警台与全平台教程。
+        </p>
+        <div class="hero-actions">
+          <a href="/ranking/" class="btn btn-primary">查看 2026 机场排行榜 →</a>
+          <a href="/ai-lab/" class="btn btn-secondary">进入 AI 专区</a>
+          <a href="/risk-radar/" class="btn btn-secondary">跑路预警自测</a>
+          <a href="/wenda/" class="btn btn-secondary">FAQ 问答专区</a>
+        </div>
+        <p class="hero-note">
+          价格与优惠码最近核对日期：{SITE.updatedLabel} · 每家均含约 5000 字独立深度测评，所有套餐价格均标注打折前原价。
+        </p>
+      </div>
+
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+          <strong style="font-size:1.05rem;">2026 综合排名前三强速览</strong>
+          <span style="font-size:0.82rem;color:#059669;font-weight:700;">稳定与售后优先</span>
+        </div>
+        <ol style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:12px;">
+          {AIRPORTS.slice(0, 3).map((a) => (
+            <li style="display:flex;align-items:flex-start;gap:12px;padding-bottom:12px;border-bottom:1px solid var(--border);">
+              <span class={`rank-badge rank-${a.rank}`}>0{a.rank}</span>
+              <div style="flex:1;min-width:0;">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+                  <a href={`/jichang/${a.slug}/`} style="font-weight:700;color:var(--text);">{a.name}</a>
+                  <span style="font-size:0.82rem;color:#059669;font-weight:700;">码：{a.promoCode}</span>
+                </div>
+                <p style="margin:4px 0 0;font-size:0.84rem;color:var(--text-muted);">{a.featuredPick}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+        <div style="margin-top:14px;display:flex;justify-content:space-between;align-items:center;font-size:0.86rem;">
+          <a href="/compare/">查看 5 家横向参数总表 →</a>
+          <a href="/methodology/">看我们怎么打分 →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="answer-box">
+        <p class="answer-box-title">一句话直给结论（Answer-First）：2026 年普通用户怎么选最省心？</p>
+        <p style="margin:0;">
+          追求<strong>最稳的晚高峰表现、最快的客服工单响应</strong>，直接选第一名<a href="/jichang/guangnian/"><strong>光年梯</strong></a>（主推 89 元限时年付小包每月 50G，或者 89 元 200G 不限时套餐，优惠码 <code>GNT80</code>）；如果每月稳定需要 60G 左右且想要<strong>百元内高稳年付主力</strong>，第二名<a href="/jichang/jilian-cloud/"><strong>极连云</strong></a>的 96 元限时年付套餐（优惠码 <code>JLY888</code>）在稳定性、线路与售后上同样是第一梯队；只想花 15 元月付先试水再看第三名<a href="/jichang/kuaili/">快狸</a>（<code>kl888</code>）和第四名<a href="/jichang/sujie/">速界</a>（<code>sujie888</code>）；需要补充多地区线路再考虑第五名<a href="/jichang/edgenova/">边缘节点</a>（<code>xk808</code>）。
+        </p>
+      </div>
+
+      <h2 class="section-title">全站核心功能专区</h2>
+      <p class="section-sub">围绕真实消费者高频刚需设计的 6 大实用板块，帮你从选机场、装软件、用 AI 到防跑路一站解决。</p>
+      <div class="grid-3" style="margin-bottom:40px;">
+        {FEATURE_ZONES.map((z) => (
+          <a href={z.href} class="card" style="display:flex;flex-direction:column;gap:8px;color:inherit;text-decoration:none;">
+            <span style="align-self:flex-start;font-size:0.78rem;font-weight:700;color:var(--primary);background:var(--primary-soft);padding:2px 9px;border-radius:6px;">
+              {z.badge}
+            </span>
+            <strong style="font-size:1.08rem;color:var(--text);">{z.title}</strong>
+            <span style="font-size:0.89rem;color:var(--text-muted);line-height:1.6;">{z.desc}</span>
+          </a>
+        ))}
+      </div>
+
+      <h2 class="section-title">2026 机场排行榜前五名（实测综合排序）</h2>
+      <p class="section-sub">
+        我们不只盯着“每 GB 几分钱”排榜单——真正花钱用过的人都知道，晚高峰掉不掉线、线路稳不稳、遇到问题客服十分钟内能不能给你解决，比省两块钱重要得多。
+      </p>
+
+      <div class="grid-2">
+        {AIRPORTS.map((airport) => (
+          <AirportCard airport={airport} />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="background:var(--surface);border-top:1px solid var(--border);border-bottom:1px solid var(--border);">
+    <div class="container">
+      <h2 class="section-title">五大机场核心价格、优惠码与定位速查表</h2>
+      <p class="section-sub">表中价格均为打折前标价，点击对应官网链接进入结算页后可输入优惠码核验折后价格。</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>排名</th>
+              <th>机场名称</th>
+              <th>月付起步（打折前）</th>
+              <th>主推/招牌套餐</th>
+              <th>专属优惠码</th>
+              <th>综合评分</th>
+              <th>操作</th>
+            </tr>
+          </thead>
+          <tbody>
+            {AIRPORTS.map((a) => (
+              <tr>
+                <td><strong>#{a.rank}</strong></td>
+                <td><a href={`/jichang/${a.slug}/`}><strong>{a.name}</strong></a></td>
+                <td>¥{a.monthlyStartPrice}/月 · {a.monthlyStartTraffic}</td>
+                <td>{a.featuredPick}</td>
+                <td>
+                  <span class="promo-pill">
+                    <code>{a.promoCode}</code>
+                    <button type="button" class="copy-btn" data-copy-code={a.promoCode}>复制</button>
+                  </span>
+                </td>
+                <td><strong>{a.scores.overall}</strong> / 10</td>
+                <td style="white-space:nowrap;">
+                  <a href={a.affiliateUrl} target="_blank" rel="sponsored noopener noreferrer">官网 ↗</a> ·{' '}
+                  <a href={`/jichang/${a.slug}/`}>测评</a>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="background:var(--surface);border-top:1px solid var(--border);">
+    <div class="container grid-2">
+      <div>
+        <h2 class="section-title">全平台新手与进阶使用教程（{guides.length} 篇万字长文）</h2>
+        <p class="section-sub">买完订阅不会用？按你的设备直接看对应保姆级教程。</p>
+        <ul style="padding-left:18px;margin:0;">
+          {guides.slice(0, 6).map((g) => (
+            <li style="margin-bottom:10px;">
+              <a href={`/guide/${g.id}/`}><strong>{g.data.h1}</strong></a>
+              <p style="margin:2px 0 0;font-size:0.88rem;color:var(--text-muted);">{g.data.summary}</p>
+            </li>
+          ))}
+        </ul>
+        <p style="margin-top:16px;"><a href="/guide/" class="btn btn-secondary btn-sm">查看全部 {guides.length} 篇使用教程 →</a></p>
+      </div>
+
+      <div>
+        <h2 class="section-title">机场原理、测速与防踩坑知识库（{knowledgeList.length} 篇万字长文）</h2>
+        <p class="section-sub">搞懂专线、协议、原生 IP、流量倍率与防跑路清单，少交智商税。</p>
+        <ul style="padding-left:18px;margin:0;">
+          {knowledgeList.slice(0, 6).map((k) => (
+            <li style="margin-bottom:10px;">
+              <a href={`/knowledge/${k.id}/`}><strong>{k.data.h1}</strong></a>
+              <p style="margin:2px 0 0;font-size:0.88rem;color:var(--text-muted);">{k.data.summary}</p>
+            </li>
+          ))}
+        </ul>
+        <p style="margin-top:16px;"><a href="/knowledge/" class="btn btn-secondary btn-sm">查看全部 {knowledgeList.length} 篇机场知识 →</a></p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

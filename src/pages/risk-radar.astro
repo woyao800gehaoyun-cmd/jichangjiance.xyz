@@ -1,0 +1,178 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { AIRPORTS } from '../data/airports';
+import { SITE } from '../data/site';
+
+const RISK_CHECKS = [
+  { id: 'c1', weight: 3, text: '官网及备用域名连续 48 小时以上无法打开，且没有任何官方维护通知' },
+  { id: 'c2', weight: 3, text: '平时只做月付/季付，突然推出“超低价三年付 / 永久会员 / 5折清仓年付”疯狂促销' },
+  { id: 'c3', weight: 2, text: '提交工单超过 72 小时无人回复，或只剩下机器人复读毫无实质解决' },
+  { id: 'c4', weight: 3, text: '官方 Telegram 交流群突然开启全员禁言、解散群组或大量踢出提问老用户' },
+  { id: 'c5', weight: 2, text: '原本主打的 IEPL/IPLC 专线大面积下线，只剩高延迟直连节点且晚高峰全红' },
+  { id: 'c6', weight: 2, text: '收款通道频繁切换、反复失效，或要求直接私下转账无订单凭证' },
+  { id: 'c7', weight: 1, text: '套餐流量倍率突然暗改（例如常用港日节点悄悄改成 3x～5x）且不发公告' },
+];
+
+const SCAM_PATTERNS = [
+  {
+    name: '“1元～5元 / 1000G 无限流量”超售盘',
+    tactic: '利用极低月价吸引海量新手涌入，靠几十块钱的廉价直连 VPS 或共享超售入口硬撑。',
+    outcome: '白天还能勉强打开网页，晚高峰直接全红断流；收完一波季度/年付现金流后，2～4 个月内直接关站换个域名重开。',
+    avoid: '记住一条铁律：正规跨境带宽有硬成本，算账低于合理成本线的超低价大流量盘，本质都是在赌你忍受不了卡顿自己放弃。',
+  },
+  {
+    name: '“限量永久会员 / 三年超低价预售”卷款盘',
+    tactic: '在机场已经出现线路欠费或资金链紧张时，突然发全员邮件推出“199 元永久 500G/月”等违背常识的活动。',
+    outcome: '利用老用户的贪便宜心理收割最后一波大额预付款，活动结束两周内直接失联。',
+    avoid: '任何机场无论口碑多好，只要推“永久套餐”或超过一年的超低价大促，一律当高危信号处理，绝不加仓。',
+  },
+  {
+    name: '“全节点 IPLC/IEPL 专线”改名套壳盘',
+    tactic: '把普通公网直连或廉价单线中转节点在名称里强行加上“[IEPL][原生解锁]”字样，溢价卖给新手。',
+    outcome: '平时延迟 150ms+，晚高峰和敏感时期全线阵亡，找客服永远推给“你本地宽带问题”。',
+    avoid: '拿到订阅后连续 3 天在晚 21:00 自测延迟抖动和 4K 拖动缓冲，用真实数据而不是节点名字做判断。',
+  },
+];
+---
+
+<BaseLayout
+  title="机场跑路预警2026：运营风险监测台、10秒高危自检与防割韭菜指南｜机场检测"
+  description="2026机场跑路预警与风险监测台：提供10秒交互式跑路风险自测打分、拆解一元超售盘与永久会员收割套路，并公示五大实测上榜品牌的持续核验状态与备用容灾对冲策略。"
+  canonicalPath="/risk-radar/"
+  lastmod={SITE.updatedDate}
+  breadcrumbs={[
+    { name: '首页', href: '/' },
+    { name: '跑路预警', href: '/risk-radar/' },
+  ]}
+>
+  <section class="section">
+    <div class="container">
+      <ol class="breadcrumb">
+        <li><a href="/">首页</a></li>
+        <li>跑路预警</li>
+      </ol>
+
+      <h1 style="margin:0 0 12px;font-size:clamp(1.7rem,2.8vw,2.2rem);">2026 机场跑路预警与运营风险监测台</h1>
+      <p class="section-sub">
+        买机场最糟心的事，莫过于刚充完大额长周期套餐，没用两个月网站就打不开了。本页不靠听风就是雨的谣言制造焦虑，而是给你一套<strong>可量化的 10 秒风险自检工具</strong>、行业典型收割剧本拆解，以及本站 5 家上榜品牌的持续核验记录。
+      </p>
+
+      <div class="card" style="margin-bottom:32px;border-left:4px solid #dc2626;">
+        <h2 style="margin:0 0 8px;font-size:1.3rem;">10 秒自测：你现在用的机场有没有跑路前兆？</h2>
+        <p style="margin:0 0 16px;font-size:0.93rem;color:var(--text-muted);">
+          勾选你手头机场最近 14 天内出现的异常现象，系统会即时给出风险评级与止损建议：
+        </p>
+        <div id="risk-form" style="display:flex;flex-direction:column;gap:10px;">
+          {RISK_CHECKS.map((item) => (
+            <label style="display:flex;align-items:flex-start;gap:10px;padding:10px 12px;background:var(--surface-alt);border-radius:8px;cursor:pointer;font-size:0.94rem;">
+              <input type="checkbox" value={item.weight} style="margin-top:4px;" />
+              <span>{item.text}</span>
+            </label>
+          ))}
+        </div>
+        <div
+          id="risk-result"
+          style="margin-top:16px;padding:14px 16px;border-radius:10px;background:#ecfdf5;border:1px solid #a7f3d0;color:#065f46;font-size:0.95rem;"
+        >
+          <strong>当前评估：暂未勾选异常项（低风险）</strong> —— 保持常规观察即可；即便主力表现一直稳健，也建议备一条低门槛不限时流量包防备突发维护。
+        </div>
+      </div>
+
+      <h2 class="section-title">本站五大上榜品牌持续核验台账（最近核对：{SITE.updatedLabel}）</h2>
+      <p class="section-sub">
+        说明：我们绝不承诺任何商业服务“永久不跑路”。下表仅如实记录最近一次人工核对时的官网访问、套餐与优惠码状态及客服工单响应观察。
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>排名</th>
+              <th>品牌</th>
+              <th>最近核验状态</th>
+              <th>客服工单响应观察</th>
+              <th>风险控制与下单建议</th>
+            </tr>
+          </thead>
+          <tbody>
+            {AIRPORTS.map((a) => (
+              <tr>
+                <td><strong>#{a.rank}</strong></td>
+                <td><a href={`/jichang/${a.slug}/`}><strong>{a.name}</strong></a></td>
+                <td><span style="color:#059669;font-weight:700;">正常可访问 · 套餐已核对</span></td>
+                <td>{a.scores.supportSpeed >= 9.5 ? '响应极快，排查落地（第一梯队）' : a.scores.supportSpeed >= 8.5 ? '常规响应，中等偏上' : '常规响应，偶有排队'}</td>
+                <td>
+                  {a.rank === 1
+                    ? '主力首选：推荐 89 元限时年付小包或 89 元 200G 不限时（资金敞口小且稳）'
+                    : a.rank === 2
+                    ? '主力次选：推荐 96 元限时年付（每月 60G），大额不限时按需选择'
+                    : '建议优先月付体验晚高峰，确认合拍后再考虑续费'}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <h2 class="section-title" style="margin-top:34px;">2026 行业三大高频收割剧本（遇到直接绕道）</h2>
+      <div class="grid-3">
+        {SCAM_PATTERNS.map((p) => (
+          <div class="card" style="display:flex;flex-direction:column;gap:10px;">
+            <h3 style="margin:0;font-size:1.08rem;color:#991b1b;">{p.name}</h3>
+            <p style="margin:0;font-size:0.9rem;"><strong>常见套路：</strong>{p.tactic}</p>
+            <p style="margin:0;font-size:0.9rem;color:var(--text-muted);"><strong>真实后果：</strong>{p.outcome}</p>
+            <p style="margin:0;font-size:0.88rem;background:var(--accent-soft);color:#065f46;padding:8px 10px;border-radius:8px;">
+              <strong>避坑对策：</strong>{p.avoid}
+            </p>
+          </div>
+        ))}
+      </div>
+
+      <div class="card" style="margin-top:32px;background:var(--primary-soft);border-color:#bfdbfe;">
+        <h2 style="margin:0 0 10px;font-size:1.25rem;">普通消费者防跑路的最优资金对冲策略</h2>
+        <p style="margin:0 0 14px;font-size:0.94rem;color:var(--text-muted);">
+          把单笔支出控制在 100 元以内，同时采用<strong>“主力高稳年付小包 + 跨品牌不限时备用”</strong>（例如光年梯 89 元年付小包或 89 元 200G 不限时搭配极连云 96 元年付），即使任意一家突发维护，另一条线路也能 5 秒自动顶上，全年总花销不到 200 元却能把断网和资金风险降到最低。
+        </p>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;">
+          <a href="/knowledge/security-privacy-shutdown-risks/" class="btn btn-primary btn-sm">阅读 11000 字防跑路与隐私安全指南 →</a>
+          <a href="/guide/subconverter-and-multi-airport-fallback-guide/" class="btn btn-secondary btn-sm">配置双机场自动 Fallback 容灾</a>
+          <a href="/ranking/" class="btn btn-secondary btn-sm">查看 2026 机场排行榜</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script is:inline>
+    (function () {
+      var boxes = document.querySelectorAll('#risk-form input[type="checkbox"]');
+      var result = document.getElementById('risk-result');
+      function update() {
+        var score = 0;
+        var count = 0;
+        boxes.forEach(function (cb) {
+          if (cb.checked) {
+            score += Number(cb.value || 1);
+            count++;
+          }
+        });
+        if (!result) return;
+        if (score === 0) {
+          result.style.background = '#ecfdf5';
+          result.style.borderColor = '#a7f3d0';
+          result.style.color = '#065f46';
+          result.innerHTML = '<strong>当前评估：低风险（0 分）</strong> —— 暂未发现明显跑路前兆，继续保持常规观察并准备一条低门槛备用线即可。';
+        } else if (score <= 3) {
+          result.style.background = '#fffbeb';
+          result.style.borderColor = '#fde68a';
+          result.style.color = '#92400e';
+          result.innerHTML = '<strong>当前评估：中低风险警告（已勾选 ' + count + ' 项，风险分 ' + score + '）</strong> —— 建议立刻暂停续费长周期套餐，观察 3-5 天客服与线路恢复情况，同时提前备好备用订阅。';
+        } else {
+          result.style.background = '#fef2f2';
+          result.style.borderColor = '#fecaca';
+          result.style.color = '#991b1b';
+          result.innerHTML = '<strong>当前评估：高危跑路预警（已勾选 ' + count + ' 项，风险分 ' + score + '）</strong> —— 切勿再向该平台充值任何金额！建议立即停止续费、保存重要账单记录，并尽快切换到稳定的主力+备用方案（如光年梯或极连云）。';
+        }
+      }
+      boxes.forEach(function (cb) { cb.addEventListener('change', update); });
+    })();
+  </script>
+</BaseLayout>

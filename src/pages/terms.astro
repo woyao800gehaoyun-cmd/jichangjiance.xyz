@@ -1,0 +1,35 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="使用条款与免责声明｜机场检测"
+  description="机场检测（jichangjiance.xyz）使用条款与免责声明：信息核对边界、第三方服务风险提示与合规使用提醒。"
+  canonicalPath="/terms/"
+  breadcrumbs={[
+    { name: '首页', href: '/' },
+    { name: '使用条款与免责声明', href: '/terms/' },
+  ]}
+>
+  <section class="section">
+    <div class="container">
+      <article class="article-main" style="max-width:860px;margin:0 auto;">
+        <ol class="breadcrumb">
+          <li><a href="/">首页</a></li>
+          <li>使用条款与免责声明</li>
+        </ol>
+        <h1>使用条款与免责声明</h1>
+        <div class="prose">
+          <p>
+            访问并使用机场检测（jichangjiance.xyz）即表示你理解并同意以下条款：
+          </p>
+          <ul>
+            <li><strong>信息时效性说明：</strong>各家服务商的套餐定价、流量配额、优惠码适用范围及节点列表可能随时调整。本站标注的均为核对当日的公开信息，下单前请务必以服务商结算页为准。</li>
+            <li><strong>第三方服务独立责任：</strong>本站仅提供评测资讯与客户端配置教程，不运营任何代理节点，也不对第三方服务商的服务中断、政策变动或商业行为承担担保责任。</li>
+            <li><strong>合法合规使用：</strong>请用户自觉遵守所在国家与地区的法律法规，仅将相关网络工具用于合法的学习、科研、跨境办公与信息检索场景。</li>
+          </ul>
+        </div>
+      </article>
+    </div>
+  </section>
+</BaseLayout>

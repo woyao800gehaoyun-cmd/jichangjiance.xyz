@@ -1,0 +1,40 @@
+name: Build, SEO Audit & IndexNow Push
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build-and-indexnow:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build static site & generate sitemaps
+        run: npm run build
+
+      - name: Run Bing SEO & internal link audit
+        run: npm run audit
+
+      - name: Wait for hosting deploy before IndexNow ping
+        if: github.event_name == 'push'
+        run: sleep 45
+
+      - name: Submit sitemap URLs to IndexNow (Bing / Yandex / Seznam)
+        run: |
+          if curl -fsS "https://jichangjiance.xyz/7f4a9c2e8b1d4065a3e9f0c2d8b41a7e.txt" | grep -q "7f4a9c2e8b1d4065a3e9f0c2d8b41a7e"; then
+            npm run indexnow
+          else
+            echo "IndexNow key file not yet reachable at https://jichangjiance.xyz/7f4a9c2e8b1d4065a3e9f0c2d8b41a7e.txt - skipping live push until domain deployment is active."
+          fi

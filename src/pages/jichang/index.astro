@@ -1,0 +1,48 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AirportCard from '../../components/AirportCard.astro';
+import { AIRPORTS } from '../../data/airports';
+import { SITE } from '../../data/site';
+
+const itemListSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: '2026年机场深度测评列表',
+  itemListElement: AIRPORTS.map((a) => ({
+    '@type': 'ListItem',
+    position: a.rank,
+    name: `${a.name}深度测评`,
+    url: `${SITE.url}/jichang/${a.slug}/`,
+  })),
+};
+---
+
+<BaseLayout
+  title="2026机场测评汇总：光年梯、极连云、快狸、速界、边缘节点深度评测｜机场检测"
+  description="汇总 2026 年五大主流机场独立原创深度测评：第1名光年梯、第2名极连云、第3名快狸、第4名速界、第5名边缘节点。每篇约 5000 字，详述晚高峰稳定性、线路质量、速度与客服处理速度。"
+  canonicalPath="/jichang/"
+  breadcrumbs={[
+    { name: '首页', href: '/' },
+    { name: '机场测评', href: '/jichang/' },
+  ]}
+  schemas={[itemListSchema]}
+>
+  <section class="section">
+    <div class="container">
+      <ol class="breadcrumb">
+        <li><a href="/">首页</a></li>
+        <li>机场测评</li>
+      </ol>
+      <h1 style="margin:0 0 12px;font-size:2rem;">2026 机场独立深度测评合集</h1>
+      <p class="section-sub">
+        不同于千篇一律复制官网文案的“榜单站”，这里的每一篇测评都约 5000 字，站在真金白银付费消费者的角度，拆解每家机场的晚高峰稳定性、线路结构、真实速度、客服处理速度以及打折前后的套餐明细。
+      </p>
+
+      <div class="grid-2">
+        {AIRPORTS.map((airport) => (
+          <AirportCard airport={airport} />
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

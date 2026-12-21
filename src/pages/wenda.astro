@@ -1,0 +1,295 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { AIRPORTS } from '../data/airports';
+import { SITE } from '../data/site';
+
+interface QaItem {
+  cat: string;
+  q: string;
+  a: string;
+  link?: { text: string; href: string };
+}
+
+const QA_LIST: QaItem[] = [
+  // 选购与排行
+  {
+    cat: '选购与排行',
+    q: '为什么你们只重点测这 5 家机场，而不像别的站列三四十家？',
+    a: '很多榜单一次性堆几十家机场，其实站长自己根本没逐一买过用过，只是批量搬运面板价格。我们把精力集中在光年梯、极连云、快狸、速界、边缘节点这 5 家，持续跟踪晚高峰表现、价格变动和客服工单处理速度，宁可少而精、把每一家的真实优缺点和排名原因讲透。',
+    link: { text: '查看完整评分方法论', href: '/methodology/' },
+  },
+  {
+    cat: '选购与排行',
+    q: '光年梯排第一、极连云排第二，核心优势到底在哪？',
+    a: '绝不只是因为价格或流量。普通人长期用机场最怕晚上 20:00-23:30 卡顿掉线、或者出问题发工单没人理。光年梯和极连云在晚高峰稳定性、多入口线路冗余、4K/AI 响应速度以及客服处理速度上明显领先；同时光年梯主推 89 元限时年付小包（每月 50G）和 89 元 200G 不限时套餐，极连云首推 96 元限时年付（每月 60G），兼顾了硬体验与实在价格。',
+    link: { text: '看五大机场横向对比 PK', href: '/compare/' },
+  },
+  {
+    cat: '选购与排行',
+    q: '预算只有 15 元想先按月试水，怎么选最稳妥？',
+    a: '如果严格卡死 15 元月付，可以看第 3 名快狸（15元/月50G，优惠码 kl888）或第 4 名速界（15元/月50G，优惠码 sujie888）；但如果愿意多加 3 块钱预算到 18 元，第 1 名光年梯基础套餐直接给到 120G/月，流量多出一倍还多，晚高峰稳度与客服响应也高出一档。',
+    link: { text: '看便宜机场选购指南', href: '/cheap-airport/' },
+  },
+  {
+    cat: '选购与排行',
+    q: '流量用得少怕月底清零，买年付小包还是不限时流量包？',
+    a: '按数学临界点算：如果你每月平均用量低于 16GB（或者专门买来当备用线路防止主力抽风），首选光年梯 89 元 200G 不限时套餐（用完为止）；如果每月稳定用 20G～60G，直接买光年梯 89 元限时年付小包（每月 50G）或极连云 96 元限时年付（每月 60G）更划算。',
+    link: { text: '看月付/年付/不限时数学账本', href: '/knowledge/monthly-vs-annual-vs-payg-calculator/' },
+  },
+  {
+    cat: '选购与排行',
+    q: '边缘节点（EdgeNova）为什么排第五？是不是不能买？',
+    a: '不是不能用，而是站在消费者入门性价比角度，它打折前基础套餐 25 元/月 100G 是五家中起步价最高的，新手第一次试水不如先看光年梯或极连云。边缘节点更适合已经有一家主力、想额外补充多地区跨上游备用线路的进阶用户。',
+    link: { text: '阅读边缘节点 5000 字深度测评', href: '/jichang/edgenova/' },
+  },
+  // 套餐与优惠码
+  {
+    cat: '套餐与优惠码',
+    q: '五大机场目前的专属优惠码分别是什么？在哪填写？',
+    a: '光年梯：GNT80；极连云：JLY888；快狸：kl888；速界：sujie888；边缘节点：xk808。选好套餐进入结算页后，在“优惠券/折扣码”输入框粘贴并点击“验证/应用”，确认总价变化后再付款。',
+    link: { text: '去优惠码汇总页一键复制', href: '/airport-promo-codes/' },
+  },
+  {
+    cat: '套餐与优惠码',
+    q: '输入优惠码提示“无效”或“该商品不可用”怎么回事？',
+    a: '常见有五个原因：1）复制时前后带了空格或大小写输错；2）选了本身已是特价活动的限时年付小包/体验包（部分活动档位不支持叠加优惠码）；3）账号非新用户首单；4）未点击输入框右侧的“验证”按钮；5）浏览器缓存问题。具体以结算页实时显示为准。',
+    link: { text: '查看优惠码失效 7 种排查法', href: '/airport-promo-codes/' },
+  },
+  {
+    cat: '套餐与优惠码',
+    q: '买完套餐当月流量还没到期就用完了，怎么办？',
+    a: '绝大多数面板支持“立即重置当月流量”或购买“叠加流量包”，但要注意：重置流量通常只补齐流量、不会顺延到期日。如果离下次自动重置只剩两三天，买个临时备用不限时包往往比花整月钱重置更划算。',
+    link: { text: '了解流量倍率与重置规则', href: '/knowledge/billing-traffic-devices-rules/' },
+  },
+  {
+    cat: '套餐与优惠码',
+    q: '很多机场写“不限设备数”，是不是可以和室友合租？',
+    a: '不建议。面板所谓的“不限设备数”指的是允许你自己的手机、电脑、iPad 多端自用，后台依然有并发 IP 数和异常共享风控机制。多人跨地区同时大流量共用很容易触发封号且不退款。',
+    link: { text: '看“不限设备数”底层真相', href: '/knowledge/billing-traffic-devices-rules/' },
+  },
+  // 客户端与配置
+  {
+    cat: '客户端配置',
+    q: 'Windows 和 Mac 电脑 2026 年推荐用什么代理软件？',
+    a: '免费开源首选 Clash Verge Rev（基于活跃维护的 Mihomo 内核，支持原生订阅、规则覆写与 TUN 虚拟网卡）；喜欢极简或自定义单节点可选 v2rayN（Win）或 Surge Mac（Mac 进阶）。请彻底卸载早已删库停更的老版 Clash for Windows。',
+    link: { text: '看 Windows 客户端完全教程', href: '/guide/windows-clash-verge-v2rayn-singbox/' },
+  },
+  {
+    cat: '客户端配置',
+    q: 'iPhone / iPad 用小火箭 Shadowrocket 必须买美区 Apple ID 吗？',
+    a: '千万不要在淘宝买号或往系统 iCloud 里登录免费共享 ID（极易被远程锁机勒索）。正确做法是用国内手机号和全新邮箱花 5 分钟自己免费注册一个独立美区 Apple ID，再通过支付宝正规礼品卡购买 2.99 美元正版小火箭。',
+    link: { text: '去共享 ID 与免费注册专区', href: '/apple-id-share/' },
+  },
+  {
+    cat: '客户端配置',
+    q: '安卓手机锁屏几分钟就断网，怎么解决？',
+    a: '这是国产手机 ROM（澎湃 OS、鸿蒙、ColorOS、OriginOS）的激进后台杀进程机制导致的。把 Clash Meta for Android 或 v2rayNG 的电池策略改为“无限制”、在最近任务里加锁、开启常驻通知栏并关闭休眠断网即可。',
+    link: { text: '看安卓全品牌后台保活教程', href: '/guide/android-clash-v2rayng-singbox-surfboard/' },
+  },
+  {
+    cat: '客户端配置',
+    q: '日常应该开“规则模式”还是“全局模式”？什么时候开 TUN 模式？',
+    a: '95% 的日常场景务必保持“规则模式（Rule）”，让国内网站直连、国外网站走代理；只有在排查极少数漏网域名时才临时切全局。如果你发现浏览器能翻墙但终端（Git/Python）、游戏、微软商店 UWP 或桌面客户端连不上，再开启 TUN 虚拟网卡模式。',
+    link: { text: '看 TUN 模式与分流规则实战', href: '/guide/tun-mode-and-routing-rules-tutorial/' },
+  },
+  {
+    cat: '客户端配置',
+    q: '能不能把两家机场合并到一个 Clash 里，主力挂了自动切备用？',
+    a: '完全可以，而且非常推荐。用 Clash Verge Rev / Mihomo 的 proxy-providers 配合 fallback 故障转移策略组，主力（如光年梯/极连云年付）正常时 100% 走主力、零消耗备用，一旦主力连续超时 5 秒内自动切到备用（如 89 元 200G 不限时），全程无感不断网。',
+    link: { text: '看双机场 Fallback 零断网教程', href: '/guide/subconverter-and-multi-airport-fallback-guide/' },
+  },
+  // 故障排查
+  {
+    cat: '故障排查',
+    q: '所有节点突然全部变红 Timeout，是不是机场跑路了？',
+    a: '先别慌，90% 的全红都不是跑路：第一步检查电脑/手机系统时间误差是否超过 90 秒（VMess/Trojan 强校验时间）；第二步去官网重新拉取一次订阅（可能更换了入口或重置了订阅）；第三步切手机 5G 热点排查是不是本地宽带 DNS 污染；第四步看官网公告或直接发工单找客服确认。',
+    link: { text: '看节点全红 6 步排障 SOP', href: '/guide/troubleshooting-chatgpt-netflix-timeout/' },
+  },
+  {
+    cat: '故障排查',
+    q: '为什么测速软件跑出几百兆，但刷网页、看视频却一直转圈？',
+    a: '测速工具默认用多线程跑大文件，很容易掩盖晚高峰 1%～3% 的微丢包、DNS 解析绕路和高首包延迟（TTFB）。判断真实体验要看单线程速度、延迟抖动（Jitter）以及晚高峰 21:00 连续拖动 YouTube 4K 进度条的缓冲速度。',
+    link: { text: '看测速快但网页卡的底层真相', href: '/knowledge/speedtest-latency-peak-hours/' },
+  },
+  {
+    cat: '故障排查',
+    q: '开了代理之后，微信、淘宝、B 站或者公司内网打不开了怎么办？',
+    a: '通常是因为误开了“全局模式”，或者开启 TUN 模式后没有把内网网段（192.168.0.0/16、10.0.0.0/8）和国内域名加入 Fake-IP 白名单。切回规则模式并配置好 fake-ip-filter 即可恢复国内秒开。',
+    link: { text: '看国内网站变慢与内网冲突修复', href: '/guide/tun-mode-and-routing-rules-tutorial/' },
+  },
+  // AI 与流媒体
+  {
+    cat: 'AI与流媒体',
+    q: '为什么 Google 能正常打开，进 ChatGPT 却提示 1020 或 Access Denied？',
+    a: 'OpenAI 和 Anthropic 不支持香港、澳门等地区，且对机房脏 IP 有严格风控。解决办法：切换到日本、新加坡、台湾或美国等洁净节点，清理浏览器 Cookie 或用无痕窗口重试，并在客户端把 AI 域名固定到单个稳定节点，不要挂在自动测速组里乱跳国家。',
+    link: { text: '进入 AI 专区查看完整解法', href: '/ai-lab/' },
+  },
+  {
+    cat: 'AI与流媒体',
+    q: '如何判断自己的 ChatGPT 是不是因为节点 IP 脏被“静默降智”了？',
+    a: '如果发现旗舰模型突然变得极其敷衍、拒绝联网、写代码敷衍，或者网页端频繁弹 Cloudflare 人机验证，可以在浏览器 F12 开发者工具里查看 chat-requirements 接口返回的 proofofwork.difficulty 难度值，或直接更换更干净的日本/美国节点对比测试。',
+    link: { text: '看 ChatGPT 降智与 Claude 防封指南', href: '/knowledge/chatgpt-claude-error-codes-and-ban-prevention/' },
+  },
+  {
+    cat: 'AI与流媒体',
+    q: '看 Netflix 搜不到热门美剧、只显示自制剧是怎么回事？',
+    a: '说明你当前连的节点 IP 被 Netflix 识别为普通数据中心机房 IP，触发了“仅限自制剧（Originals Only）”限制。需要切换到支持原生/DNS 完整解锁的非自制剧节点（优先港台区带繁体中文，或日/新/美区）。',
+    link: { text: '看 Netflix 解锁分级与原理', href: '/knowledge/ai-streaming-unlock-guide/' },
+  },
+  // 隐私与防跑路
+  {
+    cat: '隐私与防跑路',
+    q: '用机场上网，机场老板能看到我的聊天记录和银行密码吗？',
+    a: '看不到具体内容。只要你访问的是 HTTPS 加密网站（地址栏有锁头）或正规加密 App，机场只能看到你访问了哪个域名（SNI）以及消耗了多少流量，无法解密内容。但有一条绝对红线：绝不要安装任何要求信任自定义根证书（Root CA）的不明客户端。',
+    link: { text: '看 HTTPS 加密边界与隐私安全指南', href: '/knowledge/security-privacy-shutdown-risks/' },
+  },
+  {
+    cat: '隐私与防跑路',
+    q: '怎么提前判断一家机场是不是快跑路了？',
+    a: '重点盯 6 个高危红灯：官网长期打不开、突然推“超低价三年付/永久会员”大促、工单超过 72 小时无人理会、TG 群突然全体禁言、节点从专线大面积降级成高延迟直连、支付通道反复失效。遇到 2 条以上就不要再续费。',
+    link: { text: '去跑路预警台做 10 秒风险自测', href: '/risk-radar/' },
+  },
+  {
+    cat: '隐私与防跑路',
+    q: '把订阅链接贴到网上公开的“在线订阅转换”网站安全吗？',
+    a: '风险非常高！订阅链接本身带有免密 Token，等同于账号密码。陌生公共转换后端完全可以在后台记录并盗刷你的流量。优先选原生下发 Clash/小火箭订阅的机场（如光年梯、极连云），确需转换请用 Docker 在本机 127.0.0.1 自建 Subconverter。',
+    link: { text: '看本地安全自建 Subconverter 教程', href: '/guide/subconverter-and-multi-airport-fallback-guide/' },
+  },
+];
+
+const categories = ['全部', ...Array.from(new Set(QA_LIST.map((item) => item.cat)))];
+
+// Only expose top 8 core representative FAQs in FAQPage JSON-LD (clean, non-spammy, 100% consistent with page)
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: QA_LIST.slice(0, 8).map((item) => ({
+    '@type': 'Question',
+    name: item.q,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: item.a,
+    },
+  })),
+};
+---
+
+<BaseLayout
+  title="FAQ问答专区2026：机场选购、优惠码、Clash/小火箭报错与防跑路高频答疑｜机场检测"
+  description="机场检测（jichangjiance.xyz）高频 FAQ 问答中心：覆盖 2026 机场排名选购、优惠码失效排查、Clash/小火箭配置、晚高峰卡顿、ChatGPT 1020/降智与防跑路自检，支持按分类和关键词即时检索。"
+  canonicalPath="/wenda/"
+  lastmod={SITE.updatedDate}
+  breadcrumbs={[
+    { name: '首页', href: '/' },
+    { name: 'FAQ专区', href: '/wenda/' },
+  ]}
+  schemas={[faqSchema]}
+>
+  <section class="section">
+    <div class="container">
+      <ol class="breadcrumb">
+        <li><a href="/">首页</a></li>
+        <li>FAQ专区</li>
+      </ol>
+
+      <h1 style="margin:0 0 12px;font-size:clamp(1.7rem,2.8vw,2.2rem);">FAQ 问答专区：买机场、配客户端与排错高频问题直答</h1>
+      <p class="section-sub">
+        把新手和老用户最常问的 {QA_LIST.length} 个核心问题按 6 大场景分类整理，不绕弯子、每条直接给可落地的答案和对应深度文章入口。
+      </p>
+
+      <div class="card" style="margin-bottom:24px;">
+        <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;">
+          <div id="faq-tabs" style="display:flex;flex-wrap:wrap;gap:8px;">
+            {categories.map((cat, idx) => (
+              <button
+                type="button"
+                class={`btn btn-sm ${idx === 0 ? 'btn-primary' : 'btn-secondary'}`}
+                data-faq-cat={cat}
+              >
+                {cat}
+              </button>
+            ))}
+          </div>
+          <input
+            id="faq-search"
+            type="search"
+            placeholder="输入关键词筛选（如：优惠码 / 1020 / 跑路 / TUN）..."
+            aria-label="筛选 FAQ 问题"
+            style="padding:8px 12px;border:1px solid var(--border);border-radius:8px;min-width:260px;flex:1;max-width:360px;font-size:0.92rem;"
+          />
+        </div>
+      </div>
+
+      <div id="faq-container" class="faq-list">
+        {QA_LIST.map((item) => (
+          <details data-cat={item.cat} open={item.cat === '选购与排行'}>
+            <summary>
+              <span style="display:inline-block;font-size:0.76rem;font-weight:700;color:var(--primary);background:var(--primary-soft);padding:2px 8px;border-radius:5px;margin-right:8px;">
+                {item.cat}
+              </span>
+              {item.q}
+            </summary>
+            <p>{item.a}</p>
+            {item.link && (
+              <p style="margin-top:8px;">
+                <a href={item.link.href} style="font-weight:600;">→ {item.link.text}</a>
+              </p>
+            )}
+          </details>
+        ))}
+      </div>
+
+      <p id="faq-empty" style="display:none;text-align:center;color:var(--text-muted);padding:28px 0;">
+        没有匹配到包含该关键词的问答，建议试试更短的词，或前往<a href="/guide/">使用教程</a>与<a href="/knowledge/">机场知识库</a>查看万字详解。
+      </p>
+
+      <div class="card" style="margin-top:32px;background:var(--primary-soft);border-color:#bfdbfe;">
+        <h2 style="margin:0 0 10px;font-size:1.25rem;">还没找到想要的答案？直接看五大实测机场速查</h2>
+        <p style="margin:0 0 14px;font-size:0.94rem;color:var(--text-muted);">
+          本站专注 5 家实测机场：第一名光年梯（<code>GNT80</code>）、第二名极连云（<code>JLY888</code>）、第三名快狸（<code>kl888</code>）、第四名速界（<code>sujie888</code>）、第五名边缘节点（<code>xk808</code>）。
+        </p>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;">
+          <a href="/ranking/" class="btn btn-primary btn-sm">看 2026 机场排行榜 →</a>
+          <a href="/ai-lab/" class="btn btn-secondary btn-sm">去 AI 专区排错</a>
+          <a href="/risk-radar/" class="btn btn-secondary btn-sm">去跑路预警台自测</a>
+          <a href="/contact/" class="btn btn-secondary btn-sm">提交新问题或勘误</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script is:inline>
+    (function () {
+      var activeCat = '全部';
+      var tabs = document.querySelectorAll('[data-faq-cat]');
+      var items = document.querySelectorAll('#faq-container details');
+      var search = document.getElementById('faq-search');
+      var emptyMsg = document.getElementById('faq-empty');
+
+      function applyFilter() {
+        var q = (search && search.value ? search.value.trim().toLowerCase() : '');
+        var visible = 0;
+        items.forEach(function (el) {
+          var cat = el.getAttribute('data-cat');
+          var text = el.textContent.toLowerCase();
+          var ok = (activeCat === '全部' || cat === activeCat) && (!q || text.indexOf(q) !== -1);
+          el.style.display = ok ? '' : 'none';
+          if (ok) visible++;
+        });
+        if (emptyMsg) emptyMsg.style.display = visible === 0 ? 'block' : 'none';
+      }
+
+      tabs.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          activeCat = btn.getAttribute('data-faq-cat') || '全部';
+          tabs.forEach(function (b) {
+            b.className = 'btn btn-sm ' + (b === btn ? 'btn-primary' : 'btn-secondary');
+          });
+          applyFilter();
+        });
+      });
+
+      if (search) search.addEventListener('input', applyFilter);
+    })();
+  </script>
+</BaseLayout>

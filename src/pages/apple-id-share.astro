@@ -1,0 +1,140 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../data/site';
+
+const TAX_FREE_STATES = [
+  { state: '俄勒冈州 (Oregon / OR)', city: 'Portland', zip: '97201 / 97205', note: '最常用免税州，买小火箭 $2.99 实扣 $2.99 无附加税' },
+  { state: '特拉华州 (Delaware / DE)', city: 'Wilmington', zip: '19801', note: '全州免销售税，邮编简短不易报错' },
+  { state: '蒙大拿州 (Montana / MT)', city: 'Helena', zip: '59601', note: '免税州备选，填写账单地址通过率高' },
+  { state: '新罕布什尔州 (New Hampshire / NH)', city: 'Concord', zip: '03301', note: '免税州备选，适合账单地址核验' },
+  { state: '阿拉斯加州 (Alaska / AK)', city: 'Anchorage', zip: '99501', note: '无州级销售税，注意避开有地方税的小镇' },
+];
+---
+
+<BaseLayout
+  title="苹果美区共享ID安全指南与2026免费注册专区：下载小火箭防锁机必读｜机场检测"
+  description="苹果美区共享ID使用红线与合规替代方案：拆解共享Apple ID导致iCloud锁机变砖风险，提供5分钟免信用卡免费注册美区ID流程、免税州参考表与正版Shadowrocket小火箭购买指引。"
+  canonicalPath="/apple-id-share/"
+  lastmod={SITE.updatedDate}
+  breadcrumbs={[
+    { name: '首页', href: '/' },
+    { name: '共享ID专区', href: '/apple-id-share/' },
+  ]}
+>
+  <section class="section">
+    <div class="container">
+      <ol class="breadcrumb">
+        <li><a href="/">首页</a></li>
+        <li>共享ID专区</li>
+      </ol>
+
+      <h1 style="margin:0 0 12px;font-size:clamp(1.7rem,2.8vw,2.2rem);">美区共享 ID 安全指南与独立账号快速获取专区</h1>
+      <p class="section-sub">
+        很多 iPhone / iPad 新手搜“共享 ID”只是为了下载 Shadowrocket（小火箭）、ChatGPT 或外区 App。但网上来路不明的共享账号是整个苹果生态里<strong>中招率最高的锁机雷区</strong>。本页不提供高危黑产共享密码，而是把安全红线、免税州资料和 5 分钟免费自建独立美区 ID 的最优解一次给你备齐。
+      </p>
+
+      <div class="warn-box">
+        <strong>铁律警报（无论你从哪里拿到他人共享 ID，务必死守这三条底线）：</strong>
+        <ol style="margin:8px 0 0;padding-left:20px;">
+          <li><strong>绝对不要在系统“设置”顶部登录 iCloud！</strong> 一旦在设置里登录，账号持有者可远程开启“丢失模式”直接把你几千块的 iPhone 锁成砖头并勒索解锁费。</li>
+          <li><strong>仅限在蓝色 App Store 图标内部</strong>点击右上角头像 → 拉到底部退出 → 登录下载 → 下完立刻切回自己的国区账号。</li>
+          <li>任何弹窗提示“开启双重认证”“合并通讯录/照片”“开启查找我的 iPhone”<strong>一律点拒绝/取消</strong>。</li>
+        </ol>
+      </div>
+
+      <h2 class="section-title" style="margin-top:32px;">获取小火箭与外区 App 的三种方式真实对比</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>获取方式</th>
+              <th>资金成本</th>
+              <th>安全风险</th>
+              <th>长期更新体验</th>
+              <th>本站结论</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr style="background:#ecfdf5;">
+              <td><strong>自己免费注册美区 ID + 正规礼品卡买正版</strong></td>
+              <td>注册 0 元；小火箭 $2.99（约 ¥22 终身正版）</td>
+              <td><strong>零锁机、零封号风险</strong>，账号完全归你</td>
+              <td>切回国区后依然可直接在 App Store 一键更新</td>
+              <td><strong>强烈首选</strong></td>
+            </tr>
+            <tr>
+              <td><strong>网上免费共享 Apple ID</strong></td>
+              <td>表面 0 元</td>
+              <td>极高（误登设置直接锁机、密码几分钟就失效或锁定）</td>
+              <td>每次更新软件都要重新找号，且极易踩钓鱼号</td>
+              <td>不推荐（仅限懂隔离的人极短期应急）</td>
+            </tr>
+            <tr>
+              <td><strong>淘宝/发卡网买低价成品号或代购黑卡</strong></td>
+              <td>¥10～¥35</td>
+              <td>高（机刷批量号/黑卡充值，苹果风控一扫就永久禁用）</td>
+              <td>账号被停用后已购软件全部无法更新</td>
+              <td>不推荐，纯交智商税</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 class="section-title" style="margin-top:32px;">5 分钟自己注册独立美区 Apple ID 速通步骤</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h3 style="margin:0 0 10px;">第一步：准备资料与网页建号</h3>
+          <ol style="margin:0;padding-left:20px;font-size:0.94rem;">
+            <li>准备一个<strong>从未注册过 Apple ID</strong> 的常用邮箱（QQ/163/Gmail 均可）。</li>
+            <li>使用你自己的<strong>国内 +86 手机号</strong>即可接收苹果短信验证码，不需要美国手机号。</li>
+            <li>用浏览器打开苹果官网 <code>account.apple.com</code>，国家/地区选<strong>美国</strong>，全程国内直连（不要开脏代理），完成邮箱和短信双重验证。</li>
+          </ol>
+        </div>
+        <div class="card">
+          <h3 style="margin:0 0 10px;">第二步：触发“无/None”免绑卡与购正版</h3>
+          <ol style="margin:0;padding-left:20px;font-size:0.94rem;">
+            <li>打开手机 <strong>App Store</strong>（注意不是系统设置），退出国区账号，登录刚建的美区 ID。</li>
+            <li>先搜索下载任意一款免费 App，弹窗提示“检查/Review”时，付款方式留空或选 <strong>None（无）</strong>，地址填下方免税州即可激活。</li>
+            <li>买小火箭（认准开发商 <code>Shadow Launch Technology Limited</code>，$2.99）时，通过支付宝切美国城市在 Pockyt Shop 或苹果官网买正规 $3/$5 礼品卡兑换，切忌买低价黑卡。</li>
+          </ol>
+        </div>
+      </div>
+
+      <h2 class="section-title" style="margin-top:32px;">美国五大免税州账单地址速查表（避开 8%～10% 消费税）</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>免税州名称</th>
+              <th>常用城市</th>
+              <th>参考邮编（ZIP）</th>
+              <th>填写说明</th>
+            </tr>
+          </thead>
+          <tbody>
+            {TAX_FREE_STATES.map((s) => (
+              <tr>
+                <td><strong>{s.state}</strong></td>
+                <td>{s.city}</td>
+                <td><code>{s.zip}</code></td>
+                <td>{s.note}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card" style="margin-top:28px;background:var(--primary-soft);border-color:#bfdbfe;">
+        <h2 style="margin:0 0 10px;font-size:1.25rem;">下一步：保姆级长文教程与 iPhone 稳定机场搭配</h2>
+        <p style="margin:0 0 14px;font-size:0.94rem;color:var(--text-muted);">
+          装好小火箭后，手机端最省心的方案是第 1 名<a href="/jichang/guangnian/"><strong>光年梯</strong></a>的 89 元限时年付小包（每月 50G）或 89 元 200G 不限时套餐（码 <code>GNT80</code>），以及第 2 名<a href="/jichang/jilian-cloud/"><strong>极连云</strong></a>的 96 元限时年付套餐（每月 60G，码 <code>JLY888</code>），5G/Wi-Fi 切换稳定且客服响应快。
+        </p>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;">
+          <a href="/guide/free-us-apple-id-register-complete-tutorial/" class="btn btn-primary btn-sm">看 11000 字美区 ID 完整图文教程 →</a>
+          <a href="/guide/ios-shadowrocket-loon-qx-appleid/" class="btn btn-secondary btn-sm">小火箭 / Loon / 圈X 配置教程</a>
+          <a href="/shadowrocket-airport/" class="btn btn-secondary btn-sm">小火箭机场推荐专题</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

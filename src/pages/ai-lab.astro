@@ -1,0 +1,158 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { AIRPORTS } from '../data/airports';
+import { SITE } from '../data/site';
+
+const AI_MATRIX = [
+  {
+    tool: 'ChatGPT Plus / Pro',
+    region: '日本、新加坡、台湾、美国、欧洲（禁香港/澳门）',
+    sensitivity: '高（脏 IP 易触发 1020 或静默降智）',
+    strategy: '在 AI_Fixed 策略组锁定单一洁净节点，禁止挂在自动测速组里频繁跨国切 IP。',
+  },
+  {
+    tool: 'Claude（Anthropic）',
+    region: '美国、日本、新加坡、英国（禁香港/大陆）',
+    sensitivity: '极高（跨国乱跳或机房黑名单 IP 极易秒封号）',
+    strategy: '全程固定单一地区稳定节点，配合独立浏览器环境，绝不使用免费/万人骑节点登录。',
+  },
+  {
+    tool: 'Cursor / GitHub Copilot',
+    region: '日本、新加坡、美国（追求低延迟与长连接稳定）',
+    sensitivity: '中高（长连接断流或 HTTP/2 抖动会导致补全超时）',
+    strategy: '优先选晚高峰丢包率低的专线节点，Cursor 若频繁卡死可在设置中关闭 HTTP/2。',
+  },
+  {
+    tool: 'Google Gemini / AI Studio',
+    region: '美国、日本、新加坡、台湾（部分功能美区首发）',
+    sensitivity: '中（地区政策与谷歌账号归属地强关联）',
+    strategy: 'API 与网页端尽量统一走日本或美西洁净出口，避免短时间多国混用。',
+  },
+  {
+    tool: 'Midjourney / Perplexity / Sora',
+    region: '美国、日本、新加坡',
+    sensitivity: '中（图片/视频预览对下行带宽与稳定度要求高）',
+    strategy: '开启规则分流并确保 Discord / OpenAI 媒体域名走高速稳定节点。',
+  },
+];
+
+const topTwo = AIRPORTS.slice(0, 2);
+---
+
+<BaseLayout
+  title="AI专区2026：ChatGPT、Claude、Cursor纯净线路选型、防封号与防降智实战中心｜机场检测"
+  description="机场检测 AI 专区：整理 ChatGPT、Claude、Cursor、Gemini 等主流 AI 工具的地区支持矩阵、防降智与防封号固定节点配置、高纯净出口机场推荐及全套错误码排障入口。"
+  canonicalPath="/ai-lab/"
+  lastmod={SITE.updatedDate}
+  breadcrumbs={[
+    { name: '首页', href: '/' },
+    { name: 'AI专区', href: '/ai-lab/' },
+  ]}
+>
+  <section class="section">
+    <div class="container">
+      <ol class="breadcrumb">
+        <li><a href="/">首页</a></li>
+        <li>AI专区</li>
+      </ol>
+
+      <h1 style="margin:0 0 12px;font-size:clamp(1.7rem,2.8vw,2.2rem);">AI 专区：ChatGPT、Claude、Cursor 稳定不降智实战中心</h1>
+      <p class="section-sub">
+        给每天靠 AI 写代码、查论文、做设计的重度用户准备的专属工作台。相比单纯拼下载峰值，AI 场景最核心的其实是三件事：<strong>出口 IP 洁净度、流式输出不卡顿、以及某个出口偶发风控时机场运维和客服的修复速度</strong>。
+      </p>
+
+      <div class="answer-box">
+        <p class="answer-box-title">AI 用户一句大实话（Answer-First）</p>
+        <p style="margin:0;">
+          别再用香港节点和自动测速（url-test）去登 Claude 或 ChatGPT 了——前者必报地区不支持，后者半小时帮你换五个国家直接把号送走。正确姿势是：选一条晚高峰稳且出口维护勤快的机场（首选第 1 名<a href="/jichang/guangnian/"><strong>光年梯</strong></a>或第 2 名<a href="/jichang/jilian-cloud/"><strong>极连云</strong></a>），然后在客户端建一个 <code>AI_Fixed</code> 手动分组，把所有 AI 域名牢牢锁在单一日本/新加坡/美国洁净节点上。
+        </p>
+      </div>
+
+      <h2 class="section-title" style="margin-top:28px;">2026 主流 AI 工具网络环境要求速查矩阵</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>AI 工具 / 平台</th>
+              <th>推荐可用地区</th>
+              <th>IP 风控敏感度</th>
+              <th>稳定使用实操建议</th>
+            </tr>
+          </thead>
+          <tbody>
+            {AI_MATRIX.map((row) => (
+              <tr>
+                <td><strong>{row.tool}</strong></td>
+                <td>{row.region}</td>
+                <td>{row.sensitivity}</td>
+                <td>{row.strategy}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <h2 class="section-title" style="margin-top:34px;">适合长期跑 AI 工作流的头牌机场（实测前二）</h2>
+      <p class="section-sub">
+        为什么 AI 专区重点只放这两家？因为用 AI 最怕写到一半代码断流、或者出口 IP 被 Cloudflare 标红后发工单三天没人换。光年梯和极连云在晚高峰稳定、线路质量与客服处理速度上最省心。
+      </p>
+      <div class="grid-2">
+        {topTwo.map((a) => (
+          <div class="card" style="display:flex;flex-direction:column;gap:12px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+              <div>
+                <span class={`rank-badge rank-${a.rank}`} style="margin-right:8px;">#{a.rank}</span>
+                <strong style="font-size:1.15rem;"><a href={`/jichang/${a.slug}/`} style="color:inherit;">{a.name}</a></strong>
+              </div>
+              <span class="promo-pill">
+                <span>码</span>
+                <code>{a.promoCode}</code>
+                <button type="button" class="copy-btn" data-copy-code={a.promoCode}>复制</button>
+              </span>
+            </div>
+            <p style="margin:0;font-weight:600;color:#1e3a8a;background:var(--primary-soft);padding:9px 12px;border-radius:8px;font-size:0.9rem;">
+              {a.featuredPick}
+            </p>
+            <p style="margin:0;font-size:0.93rem;color:var(--text-muted);">{a.rankingReason}</p>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:auto;">
+              <a href={a.affiliateUrl} target="_blank" rel="sponsored noopener noreferrer" class="btn btn-primary btn-sm">前往{a.shortName}官网 ↗</a>
+              <a href={`/jichang/${a.slug}/`} class="btn btn-secondary btn-sm">阅读 5000 字测评</a>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <div class="card" style="margin-top:32px;">
+        <h2 style="margin:0 0 10px;font-size:1.3rem;">Clash Verge Rev 一键锁定 AI 专属分流规则示例</h2>
+        <p style="margin:0 0 12px;font-size:0.93rem;color:var(--text-muted);">
+          把下面几行加到全局扩展配置（Merge）的 <code>prepend-rules</code> 里，并把 <code>AI_Fixed</code> 手动指向日本、新加坡或美国稳定节点，彻底告别跨国乱跳：
+        </p>
+        <pre style="background:#0f172a;color:#f8fafc;padding:16px;border-radius:10px;overflow-x:auto;font-size:0.86rem;margin:0;"><code>prepend-rules:
+  - DOMAIN-SUFFIX,openai.com,AI_Fixed
+  - DOMAIN-SUFFIX,chatgpt.com,AI_Fixed
+  - DOMAIN-SUFFIX,oaistatic.com,AI_Fixed
+  - DOMAIN-SUFFIX,oaiusercontent.com,AI_Fixed
+  - DOMAIN-SUFFIX,anthropic.com,AI_Fixed
+  - DOMAIN-SUFFIX,claude.ai,AI_Fixed
+  - DOMAIN-SUFFIX,cursor.sh,AI_Fixed
+  - DOMAIN-SUFFIX,generativelanguage.googleapis.com,AI_Fixed</code></pre>
+      </div>
+
+      <h2 class="section-title" style="margin-top:36px;">AI 专题深度长文与排障手册</h2>
+      <div class="grid-3">
+        <a href="/ai-streaming-airport/" class="card" style="display:block;color:inherit;text-decoration:none;">
+          <strong style="color:var(--primary);display:block;margin-bottom:6px;">ChatGPT 与流媒体机场推荐 2026</strong>
+          <span style="font-size:0.88rem;color:var(--text-muted);">万字实测指南：按 AI 办公与 4K 追剧场景拆解五大机场适配度。</span>
+        </a>
+        <a href="/knowledge/chatgpt-claude-error-codes-and-ban-prevention/" class="card" style="display:block;color:inherit;text-decoration:none;">
+          <strong style="color:var(--primary);display:block;margin-bottom:6px;">ChatGPT 与 Claude 错误码及防封号大全</strong>
+          <span style="font-size:0.88rem;color:var(--text-muted);">1020/403/429 报错字典、PoW 降智检测与 Claude 6 大防秒封铁律。</span>
+        </a>
+        <a href="/knowledge/ai-streaming-unlock-guide/" class="card" style="display:block;color:inherit;text-decoration:none;">
+          <strong style="color:var(--primary);display:block;margin-bottom:6px;">AI 与流媒体解锁底层原理</strong>
+          <span style="font-size:0.88rem;color:var(--text-muted);">讲透为什么 Google 能开但 AI 报错，以及真假 AI 专线辨伪。</span>
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

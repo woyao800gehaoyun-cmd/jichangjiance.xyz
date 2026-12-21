@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-label="机场检测 2026 原创机场测评与排行榜">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e3a8a"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect x="64" y="64" width="1072" height="502" rx="24" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.16)"/>
+  <text x="112" y="170" fill="#38bdf8" font-family="sans-serif" font-size="30" font-weight="700">JICHANGJIANCE.XYZ · 2026 真实体验测评</text>
+  <text x="112" y="275" fill="#ffffff" font-family="sans-serif" font-size="64" font-weight="800">2026 机场推荐与深度排行榜</text>
+  <text x="112" y="355" fill="#cbd5e1" font-family="sans-serif" font-size="32">光年梯 #1 · 极连云 #2 · 快狸 #3 · 速界 #4 · 边缘节点 #5</text>
+  <text x="112" y="445" fill="#93c5fd" font-family="sans-serif" font-size="26">晚高峰稳定性 · 专线质量 · 真实速度 · 客服处理速度 · Clash / 小火箭全教程</text>
+</svg>

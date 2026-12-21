@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /go/
+
+User-agent: Bingbot
+Allow: /
+
+Sitemap: https://jichangjiance.xyz/sitemap-index.xml
