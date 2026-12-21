@@ -20,3 +20,5 @@
 | 时间 (UTC) | 操作类型 | 涉及范围 | 返回状态 | 备注（需在 BWT 复核真实收录状态） |
 | --- | --- | --- | --- | --- |
 | 2026-12-21T08:55:00Z | 初始化基建 | Sitemap / Robots / IndexNow Key / BingSiteAuth | 本地就绪 | 待域名部署后完成 BWT 验证与首次 Sitemap 提交 |
+
+| 2026-12-21T10:00:30.913Z | IndexNow 批量提交 | 50 URLs | HTTP 202 | 提交成功仅代表接口接收，不代表 Bing 已收录，需在 Bing Webmaster Tools 持续复核 |
